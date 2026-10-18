@@ -39,8 +39,8 @@ name: Prune Nightscout Telemetry
 
 on:
   # SCHEDULE: Uncomment the block below once Nightscout accounts are active
-  # schedule:
-  #   - cron: '0 4 * * 0' # Runs automatically every Sunday at 04:00 UTC (11:00 PM CST Saturday)
+  schedule:
+     - cron: '0 4 * * 0' # Runs automatically every Sunday at 04:00 UTC (11:00 PM CST Saturday)
 
   # MANUAL TRIGGER: Allows on-demand runs from GitHub Actions UI tab
   workflow_dispatch:
@@ -65,13 +65,18 @@ jobs:
             "${{ secrets.NIGHTSCOUT_URL_SITE_1_TOKEN }}"
             "${{ secrets.NIGHTSCOUT_URL_SITE_2_TOKEN }}"
           )
+          LABELS=(
+            "Lillian (Site 1)"
+            "Grace (Site 2)"
+          )
 
           for i in "${!SITES[@]}"; do
             SITE="${SITES[$i]}"
             TOKEN="${TOKENS[$i]}"
+            LABEL="${LABELS[$i]}"
             if [ -n "$SITE" ] && [ -n "$TOKEN" ]; then
               echo "------------------------------------------------------"
-              echo "Processing Nightscout endpoint: $SITE"
+              echo "Processing Nightscout endpoint: $LABEL"
               
               # Issue HTTP DELETE to devicestatus endpoint using MongoDB $lte filter
               RESPONSE=$(curl -s -w "\nHTTP_STATUS:%{http_code}" -X DELETE \
@@ -87,10 +92,10 @@ jobs:
               if [ "$HTTP_STATUS" -ne 200 ] && [ "$HTTP_STATUS" -ne 204 ]; then
                 echo "Warning: Prune request for $SITE returned unexpected status $HTTP_STATUS"
               else
-                echo "Successfully pruned old telemetry records for $SITE"
+                echo "Successfully pruned old telemetry records for $LABEL"
               fi
             else
-              echo "Notice: Endpoint secret not configured; skipping empty target."
+              echo "Notice: Endpoint or token not configured for $LABEL; skipping empty target."
             fi
           done
           echo "------------------------------------------------------"
