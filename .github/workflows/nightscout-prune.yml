@@ -40,7 +40,7 @@ name: Prune Nightscout Telemetry
 on:
   # SCHEDULE: Uncomment the block below once Nightscout accounts are active
   schedule:
-     - cron: '0 4 * * 0' # Runs automatically every Sunday at 04:00 UTC (11:00 PM CST Saturday)
+     - cron: '0 4 * * 1' # Runs automatically every Sunday at 04:00 UTC (11:00 PM CST Saturday)
 
   # MANUAL TRIGGER: Allows on-demand runs from GitHub Actions UI tab
   workflow_dispatch:
