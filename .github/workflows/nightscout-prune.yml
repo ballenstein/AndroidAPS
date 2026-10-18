@@ -62,8 +62,8 @@ jobs:
             "${{ secrets.NIGHTSCOUT_URL_SITE_2 }}"
           )
           HASHES=(
-            "${{ secrets.NIGHTSCOUT_URL_SITE_1_SECRET_HASH }}"
-            "${{ secrets.NIGHTSCOUT_URL_SITE_2_SECRET_HASH }}"
+            "${{ secrets.NIGHTSCOUT_URL_SITE_1_TOKEN }}"
+            "${{ secrets.NIGHTSCOUT_URL_SITE_2_TOKEN }}"
           )
 
           for SITE in "${SITES[@]}"; do
