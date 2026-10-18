@@ -61,15 +61,21 @@ jobs:
             "${{ secrets.NIGHTSCOUT_URL_SITE_1 }}"
             "${{ secrets.NIGHTSCOUT_URL_SITE_2 }}"
           )
+          HASHES=(
+            "${{ secrets.NIGHTSCOUT_URL_SITE_1_SECRET_HASH }}"
+            "${{ secrets.NIGHTSCOUT_URL_SITE_2_SECRET_HASH }}"
+          )
 
           for SITE in "${SITES[@]}"; do
-            if [ -n "$SITE" ]; then
+            SITE="${SITES[$i]}"
+            HASH="${HASHES[$i]}"
+            if [ -n "$SITE" ] && [ -n "$HASH" ]; then
               echo "------------------------------------------------------"
               echo "Processing Nightscout endpoint: $SITE"
               
               # Issue HTTP DELETE to devicestatus endpoint using MongoDB $lte filter
               RESPONSE=$(curl -s -w "\nHTTP_STATUS:%{http_code}" -X DELETE \
-                -H "api-secret: ${{ secrets.NIGHTSCOUT_API_SECRET_HASH }}" \
+                -H "api-secret: $HASH" \
                 -H "Content-Type: application/json" \
                 "$SITE/api/v1/devicestatus.json?find\[created_at\]\[\$lte\]=$CUTOFF_DATE")
 
